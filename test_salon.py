@@ -81,3 +81,8 @@ def test_t5_fr03_integracja_tworzenie_zamowienia(service):
     assert zamowienie.id == 1
     assert 1 in service.zamowienia
     assert service.samochody[1].status == StatusSamochodu.ZAREZERWOWANY
+
+def test_t6_fr02_oblicz_rate_za_duza_wplata(service):
+    """Weryfikacja błędu przy wpłacie własnej równej lub większej niż cena auta."""
+    with pytest.raises(ValueError):
+        service.oblicz_rate(60000.0, 60000.0, 24)
