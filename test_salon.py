@@ -88,7 +88,6 @@ def test_t6_fr02_oblicz_rate_za_duza_wplata(service):
         service.oblicz_rate(60000.0, 60000.0, 24)
 
 
-
 def test_ci_walidacja_raty1(service):
     rata = service.oblicz_rate(100000.0, 20000.0, 24)
     assert rata > 0
